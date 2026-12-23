@@ -6,9 +6,10 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <button id="open"><span>Tap to see</span></button>
+<button id="sound" hidden>Tap to enable music</button>
 <div id="atm" aria-hidden="true"><div id="glow"></div><div id="city"></div><div id="haze"></div></div>
 <canvas role="img" aria-label="A heart made of “I love you” in many languages. Drag to rotate, scroll or pinch to focus a phrase, tap to replay."></canvas>
 <script src="script.js"></script>
-<audio id="song" loop preload="auto" src="assets/love-me.mp3"></audio>
+<audio id="song" loop preload="auto" playsinline src="assets/love-me.mp3"></audio>
 <script src="atmosphere.js"></script>
 </body></html>

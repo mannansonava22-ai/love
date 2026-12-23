@@ -18,4 +18,6 @@ body:not(.open) #atm *{animation-play-state:paused}
 @keyframes drift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
 @keyframes rise{0%{opacity:0;transform:translate(0,0)}25%,70%{opacity:.7}100%{opacity:0;transform:translate(14px,-90px)}}
 @media (prefers-reduced-motion:reduce){#atm *,#open span{animation:none!important}#city .tw{opacity:.8}#atm i{display:none}}
+#sound{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));padding:10px 18px;border:1px solid #ff6b7c;border-radius:30px;background:#14060a;color:#ffd5dc;font:14px Arial,sans-serif;white-space:nowrap}
+#sound[hidden]{display:none}
 

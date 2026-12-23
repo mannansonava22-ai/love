@@ -26,10 +26,27 @@ for(let i=0;i<22;i++){const p=document.createElement("i");
  p.style.cssText=`left:${8+R()*84}%;top:${20+R()*65}%;animation-duration:${6+R()*7}s;animation-delay:${R()*8}s`;atm.appendChild(p);}
 build();addEventListener("resize",build);
 
-// One tap: start the song from the beginning, then the heart and city together
+// Mobile browsers can struggle with a multi-megabyte data: URL, so hand them a Blob
+const original=song.getAttribute("src");
+if(original.startsWith("data:"))try{
+ const bin=atob(original.split(",")[1]),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ song.src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+}catch(e){}
+const btn=document.getElementById("sound");let opened=false;
+function playSong(){ // must be called straight from a tap: there is only ever this one <audio>
+ song.muted=false;song.volume=1;
+ if(song.error){song.src=original;song.load();} // Blob refused: fall back to the original source
+ const p=song.play();
+ if(p)p.then(()=>{btn.hidden=true;},()=>{btn.hidden=false;});
+}
+song.addEventListener("playing",()=>btn.hidden=true);
+song.addEventListener("pause",()=>{if(opened)btn.hidden=false;});   // phone call, app switch
+song.addEventListener("error",()=>{if(opened)btn.hidden=false;});
+btn.addEventListener("click",playSong);
 document.getElementById("open").addEventListener("click",()=>{
- song.currentTime=0;
- song.play().catch(()=>addEventListener("pointerup",()=>song.play(),{once:true}));
+ opened=true;playSong();   // first thing inside the tap
  document.body.classList.add("open");beginHeart();
+ setTimeout(()=>{if(song.paused||!song.currentTime)btn.hidden=false;},3000); // stuck loading
 },{once:true});
 })();
