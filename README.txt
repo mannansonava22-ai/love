@@ -7,9 +7,9 @@ Files
   index.html          page
   style.css           styles
   script.js           heart animation and interactions
-  audio.js            music playback
+  atmosphere.js            opening screen, music and city
   assets/love-me.mp3  song (128 kbps copy of your upload)
 
-Sound: if the browser blocks autoplay, tap or click once.
+Start: tap "Tap to see" to begin the music and animation.
 Hosting: upload all files together and keep the folder structure.
 Fonts come from the device, so text can look slightly different between devices.

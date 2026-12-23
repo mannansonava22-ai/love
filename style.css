@@ -1,1 +1,21 @@
-html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}body>canvas{position:relative;z-index:1;display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+#atm,#atm *{position:absolute;pointer-events:none}
+#atm{position:fixed;inset:0;opacity:0;transition:opacity 2s ease}
+.open #atm{opacity:1}
+body:not(.open) #atm *{animation-play-state:paused}
+#glow{border-radius:50%;background:radial-gradient(closest-side,rgba(255,45,85,.22),rgba(255,40,90,.08) 55%,transparent);animation:pulse 4.8s ease-in-out infinite}
+#city{inset:0}
+#city canvas{left:0;bottom:0;width:100%}
+#city .tw{animation:tw ease-in-out infinite alternate}
+#haze{left:-30%;right:-30%;bottom:0;height:16%;background:radial-gradient(ellipse at 30% 100%,rgba(255,130,80,.16),transparent 60%),radial-gradient(ellipse at 72% 100%,rgba(190,60,140,.14),transparent 60%);animation:drift 18s ease-in-out infinite alternate}
+#atm i{width:3px;height:3px;border-radius:50%;background:#ff9aae;box-shadow:0 0 7px 2px rgba(255,70,110,.6);opacity:0;animation:rise linear infinite}
+#open{position:fixed;inset:0;z-index:5;width:100%;border:0;background:#000;color:#ffe4e9;font:300 clamp(22px,5vw,34px) Arial,sans-serif;letter-spacing:.18em;cursor:pointer;transition:opacity 1.2s ease,visibility 1.2s}
+#open span{animation:shine 2.6s ease-in-out infinite}
+.open #open{opacity:0;visibility:hidden}
+@keyframes shine{0%,100%{opacity:.65;text-shadow:0 0 8px rgba(255,80,120,.5)}50%{opacity:1;text-shadow:0 0 14px #ff5078,0 0 34px rgba(255,50,90,.7)}}
+@keyframes pulse{0%,100%{opacity:.65;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes tw{0%,35%{opacity:.15}65%,100%{opacity:1}}
+@keyframes drift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}25%,70%{opacity:.7}100%{opacity:0;transform:translate(14px,-90px)}}
+@media (prefers-reduced-motion:reduce){#atm *,#open span{animation:none!important}#city .tw{opacity:.8}#atm i{display:none}}
+

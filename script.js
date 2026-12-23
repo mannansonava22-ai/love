@@ -60,7 +60,7 @@ function frame(now){
  f+=((focus?clamp((tz-1.2)/.8,0,1):0)-f)*ease(6);
  const fp=focus&&project(focus,t,live),m=clamp((tz-1)/1.2,0,1);
  lx+=((fp?W/2+(fp.x-W/2)*m:W/2)-lx)*ease(7);ly+=((fp?H/2+(fp.y-H/2)*m:H/2)-ly)*ease(7);
- g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle="#000";g.fillRect(0,0,cv.width,cv.height);
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,cv.width,cv.height);
  const K=S*zoom;
  const place=o=>{const p=project(o,t,live);o.px=cv.width/2+(p.x-lx)*K;o.py=cv.height/2+(p.y-ly)*K;
   g.setTransform(K*p.sx,0,0,K*p.sy,o.px,o.py);};
@@ -104,5 +104,5 @@ function lift(e){if(!pts.delete(e.pointerId))return;gap=0;
 }
 cv.addEventListener("pointerup",lift);cv.addEventListener("pointercancel",lift);
 cv.addEventListener("wheel",e=>{e.preventDefault();zoomBy(Math.exp(-clamp(e.deltaY,-100,100)*.0025),e.clientX,e.clientY);},{passive:false});
-resize();requestAnimationFrame(frame);
+resize();window.beginHeart=()=>requestAnimationFrame(frame);
 addEventListener("resize",resize);
